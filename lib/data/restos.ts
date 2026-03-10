@@ -185,18 +185,19 @@ const data = {
 
 export const listeRestos = () => {
     return data.restaurants.map((resto) => {
+        const notes = resto.avis.map((avis) => avis.note);
+        const average_rating = Math.round(
+            (notes.reduce((total, note) => total + note, 0) / notes.length) * 10
+        ) / 10;
+
         return {
             id: resto.id,
             title: resto.titre,
             description: resto.description,
             adresse: resto.adresse,
-            tags: resto.tags,
+            tags: resto.tags,       // ← bug fix from before
             avis: resto.avis,
-            average_rating: resto.avis.map((avis) => {
-                return {
-                    average:avis.note
-                }
-            })
+            average_rating,         // → now a single number like 4.3
         }
     })
 }
